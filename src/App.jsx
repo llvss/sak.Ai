@@ -29,6 +29,9 @@ import ActivityScreen from './screens/ActivityScreen.jsx';
 import SettingsScreen from './screens/SettingsScreen.jsx';
 import HelpScreen from './screens/HelpScreen.jsx';
 import TermsScreen from './screens/TermsScreen.jsx';
+import DemoBar from './components/DemoBar.jsx';
+import * as demo from './lib/demo.js';
+import * as store from './lib/storage.js';
 
 const SCREENS = ['signup', 'login', 'forgot', 'recovery', 'setup', 'home', 'help', 'scan', 'ride', 'trips', 'activity', 'settings', 'terms'];
 const AUTH_SCREENS = ['signup', 'login', 'forgot', 'recovery'];
@@ -205,6 +208,27 @@ export default function App() {
     addTrip: (dropOff) => { tripsBridge.current.pendingOpen = { dropOff: dropOff || '' }; go('trips'); },
   };
 
+  // ---------------- guided demo (lib/demo.js) ----------------
+  function demoStep(n) {
+    const trips = store.get().trips;
+    const trip = trips.find((x) => x.id === demo.DEMO_TRIP_ID) || trips[0];
+    fb.unlockAudio();
+    if (n === 1) {                       // the camera finds the DAU jeepney (sample photo, real OCR)
+      scanBridge.current.pendingSample = demo.DEMO_SAMPLE;
+      go('scan');
+    } else if (n === 2) {                // board it, with GPS simulated along the real road
+      stopScan();
+      setSimulate(true); simulateRef.current = true;
+      go('ride'); beginRide(trip);
+    } else if (n === 3) {
+      go('ride'); paraButton();
+    } else if (n === 4) {
+      go('activity');
+    } else if (n === 5) {
+      endRide(); go('home');
+    }
+  }
+
   const name = s.name || auth.currentName() || t('Kaibigan');
   const needs = [t(NEED_LABEL[s.needs.seeing] || ''), s.needs.moving && t('Paggalaw'), s.needs.memory && t('Memorya')].filter(Boolean).join(' · ');
 
@@ -254,6 +278,7 @@ export default function App() {
       <AlertCard />
       {pocket && <Pocket onPara={() => rideLib.paraPo()} onClose={() => setPocket(false)} />}
       <LiveRegion />
+      {demo.isDemo() && !AUTH_SCREENS.includes(screen) && <DemoBar onStep={demoStep} />}
     </>
   );
 }

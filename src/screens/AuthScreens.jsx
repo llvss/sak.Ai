@@ -5,6 +5,7 @@ import * as auth from '../lib/auth.js';
 import * as fb from '../lib/feedback.js';
 import { t } from '../lib/i18n.js';
 import Icon from '../components/Icon.jsx';
+import { startDemo } from '../lib/demo.js';
 import { AuthBrand, Stripe } from '../components/Brand.jsx';
 import { PasswordInput, MicButton, ImportFileButton, restart } from '../components/FormBits.jsx';
 
@@ -31,9 +32,14 @@ function AuthCard({ name, children }) {
 
 function GuestButton() {
   return (
-    <button type="button" className="btn btn-quiet guest-btn" onClick={() => { auth.continueAsGuest(); restart('home'); }}>
-      {t('Gamitin nang walang account')}
-    </button>
+    <>
+      <button type="button" className="btn btn-outline demo-start" onClick={startDemo}>
+        <Icon name="eye" /><span>Try the guided demo</span>
+      </button>
+      <button type="button" className="btn btn-quiet guest-btn" onClick={() => { auth.continueAsGuest(); restart('home'); }}>
+        {t('Gamitin nang walang account')}
+      </button>
+    </>
   );
 }
 

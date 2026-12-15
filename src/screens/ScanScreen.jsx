@@ -105,6 +105,12 @@ export default function ScanScreen({ go, bridge, onBoard }) {
     });
     bridge.api = { toggle, stop: stopScan };
     if (bridge.pendingToggle) { bridge.pendingToggle = false; toggle(); }
+    // Guided demo: play a sample sign as soon as the screen opens.
+    if (bridge.pendingSample != null) {
+      const sample = sources.SAMPLES[bridge.pendingSample];
+      bridge.pendingSample = null;
+      setTimeout(() => { if (mounted.current) runSample(sample); }, 300);
+    }
     return () => {
       mounted.current = false;
       bridge.api = null;

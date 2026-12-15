@@ -506,3 +506,19 @@ details.sub > p { padding: 0 0 var(--s3); color: var(--ink-2); max-width: 60ch; 
   touch-action: manipulation; user-select: none; }
 .saver b { color: #8a93a3; }
 .sign-anchor { scroll-margin-top: 5.5rem; }
+
+/* ---------- guided demo presenter bar (components/DemoBar.jsx) ---------- */
+.demo-start { width: 100%; margin-top: var(--s3); }
+.demo-bar { position: fixed; z-index: 60; right: var(--s4); bottom: var(--s4); width: min(380px, calc(100vw - 2 * var(--s4)));
+  background: var(--board); color: #fff; border: 3px solid var(--sun); border-radius: var(--r); padding: var(--s4);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .35); }
+.demo-bar h2 { margin: var(--s2) 0 var(--s1); font-size: 1.25rem; color: var(--sun); }
+.demo-bar p { margin: 0 0 var(--s3); line-height: 1.45; }
+.demo-head { display: flex; justify-content: space-between; align-items: center; }
+.demo-chip { font: 700 .8rem/1 var(--font); letter-spacing: .08em; background: var(--flag-red); padding: .35rem .6rem; border-radius: 999px; }
+.demo-x { background: none; border: 0; color: #fff; font-size: 1.6rem; width: var(--tap); height: var(--tap); cursor: pointer; }
+.demo-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.demo-actions .btn-quiet { color: #fff; }
+.demo-peek { position: fixed; z-index: 60; right: var(--s4); bottom: var(--s4); background: var(--flag-red); color: #fff;
+  border: 0; border-radius: 999px; padding: .7rem 1rem; font: 700 1rem var(--font); cursor: pointer; }
+@media (max-width: 860px) { .demo-bar, .demo-peek { bottom: calc(var(--s4) + 72px); } }
