@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SakAi: Accessible On-Device AI Travel Companion</title>
+  <meta name="claude:search" content="SakAi is a mobile web app that helps commuters find the right jeepney or tricycle by reading route signs with on-device AI and speaking alerts. A person saves trips, scans the road or runs a demo with sample sign photos, and gets drop-off warnings. Dashboard with a map, a where-are-you-headed search, saved routes and past activity.">
+  <meta name="description" content="SakAi helps blind, low-vision and other commuters find the right jeepney or tricycle and get off at the right stop. All AI runs on the phone. Free, no account.">
+  <meta name="theme-color" content="#FFF8EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0F1E" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SakAi: Accessible On-Device AI Travel Companion">
+  <meta property="og:description" content="Finds your jeepney or tricycle, reads its route sign on your phone, and warns you before your stop. Free, private, made for blind, low-vision and senior commuters.">
+  <meta property="og:image" content="/icons/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/icons/preview.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <script>
+    // Apply the saved theme before the page paints, so it never flashes the wrong colours.
+    try { const t = localStorage.getItem('sakai.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- Shown before React starts; src/startup.js fades it out. -->
+  <div id="splash" class="splash" role="status">
+    <video class="splash-video" muted playsinline loop preload="auto" poster="/media/loader-poster.jpg" aria-hidden="true"><source src="/media/loader.webm" type="video/webm"><source src="/media/loader.mp4" type="video/mp4"></video>
+    <span class="sr-only">Naglo-load ang SakAi</span>
+  </div>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
